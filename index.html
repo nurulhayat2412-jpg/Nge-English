@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NgeEnglish</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3f51ff">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0fb;--card:#fff;--ink:#1a2248;--mute:#5f6b8f;--pri:#3f51ff;--soft:#e3e6ff;--line:#d6dbf0;--ok:#1f9d6b;--okbg:#e1f5ec;--bad:#d92d44;--badbg:#fde8eb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1430;--card:#1a2146;--ink:#eef0ff;--mute:#9aa6d0;--pri:#6f7fff;--soft:#252d5c;--line:#2e386b;--ok:#3ccf91;--okbg:#12352b;--bad:#ff6b7f;--badbg:#3d1a25;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1430;--card:#1a2146;--ink:#eef0ff;--mute:#9aa6d0;--pri:#6f7fff;--soft:#252d5c;--line:#2e386b;--ok:#3ccf91;--okbg:#12352b;--bad:#ff6b7f;--badbg:#3d1a25;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:430px;margin:0 auto;padding:18px 16px 96px}
+h1{font-size:24px;line-height:1.25;font-weight:800;margin:2px 0 6px}
+h2{font-size:18px;font-weight:800;margin:20px 0 8px}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:14px}.c{text-align:center}.small{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:600;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--pri);color:#fff}button.ghost{background:transparent;border:1px solid var(--line)}
+button.full{width:100%;margin-top:8px}button.link{background:none;color:var(--pri);display:block;margin:6px auto}
+button.bad{background:var(--bad);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.err{color:var(--bad);font-size:13px;margin:6px 0 0}
+.logo{font-size:56px;text-align:center;margin-top:24px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.chip{display:inline-block;background:#ffd166;color:#4a3300;border-radius:9px;padding:2px 10px;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);padding:12px}.tile b{display:block}.tile small{color:var(--mute);font-weight:400}
+.av{width:42px;height:42px;border-radius:50%;background:var(--pri);color:#fff;padding:0;font-size:18px;flex:none}
+.word{border:1.5px solid var(--ink);border-radius:16px;text-align:center;padding:16px;background:var(--card);margin-bottom:10px}
+.word .e{font-size:44px;line-height:1.2}.word .w{font-size:26px;font-weight:800}.word .i{color:var(--mute)}
+.vn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.mic{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;padding:0;flex:none}.mic.on{background:var(--bad)}
+.wave{display:flex;gap:3px;align-items:center;flex:1;height:30px}.wave span{width:3px;background:var(--pri);opacity:.6;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
+.opt.r{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt.w{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{font-weight:600;margin:6px 0 10px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1;padding:9px}.seg button.on{background:var(--pri);color:#fff}
+.code{border:2px dashed var(--pri);border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:var(--pri);padding:10px;margin:10px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;flex:1}.stat b{font-size:24px;display:block}
+.badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800}.win{background:var(--okbg);color:var(--ok)}.lose{background:var(--badbg);color:var(--bad)}.draw{background:var(--soft)}
+.msg{text-align:center;color:var(--mute);padding:18px 0}
+audio{width:100%;height:36px;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:430px;margin:0 auto}
+nav button{flex:1;background:transparent;color:var(--mute);border-radius:0;padding:7px 0;font-size:10.5px}
+nav button span{display:block;font-size:20px;line-height:1.2}nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nvw"><div id="nav"></div></nav>
+<script>
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const W=`apple|Apel|🍎|I eat an apple.|1
+book|Buku|📖|I read a book.|1
+house|Rumah|🏠|My house is big.|1
+cat|Kucing|🐱|The cat is sleeping.|1
+dog|Anjing|🐶|The dog is running.|1
+water|Air|💧|I drink water.|1
+milk|Susu|🥛|She likes milk.|1
+bread|Roti|🍞|I want some bread.|1
+rice|Nasi|🍚|We eat rice every day.|1
+egg|Telur|🥚|I cook an egg.|1
+chicken|Ayam|🍗|The chicken is delicious.|1
+fish|Ikan|🐟|He catches a fish.|1
+tea|Teh|🍵|I drink tea in the morning.|1
+coffee|Kopi|☕|Coffee is hot.|1
+sun|Matahari|☀️|The sun is bright.|1
+moon|Bulan|🌙|The moon is beautiful.|1
+tree|Pohon|🌳|The tree is tall.|1
+flower|Bunga|🌸|She gives me a flower.|1
+car|Mobil|🚗|My father has a car.|1
+bus|Bus|🚌|I take the bus to school.|1
+bike|Sepeda|🚲|I ride a bike.|1
+phone|Telepon|📱|My phone is new.|1
+chair|Kursi|🪑|Sit on the chair.|1
+table|Meja|🛋️|The book is on the table.|1
+door|Pintu|🚪|Please open the door.|1
+hand|Tangan|✋|Wash your hands.|1
+eye|Mata|👁️|I have two eyes.|1
+mother|Ibu|👩|My mother is kind.|1
+father|Ayah|👨|My father works hard.|1
+friend|Teman|🤝|She is my friend.|1
+school|Sekolah|🏫|I go to school.|1
+teacher|Guru|🧑‍🏫|The teacher is friendly.|1
+breakfast|Sarapan|🥞|I eat breakfast at seven.|2
+kitchen|Dapur|🍳|She is in the kitchen.|2
+market|Pasar|🛒|We go to the market.|2
+hospital|Rumah sakit|🏥|He works at a hospital.|2
+airport|Bandara|✈️|The airport is far.|2
+rain|Hujan|🌧️|It is raining today.|2
+hungry|Lapar|😋|I am very hungry.|2
+tired|Lelah|😴|He is tired after work.|2
+happy|Bahagia|😊|I am happy today.|2
+angry|Marah|😠|Do not be angry.|2
+beautiful|Cantik|🌺|The view is beautiful.|2
+expensive|Mahal|💰|This bag is expensive.|2
+cheap|Murah|🏷️|The shoes are cheap.|2
+early|Awal / pagi|🌅|I wake up early.|2
+late|Terlambat|⏰|Sorry, I am late.|2
+borrow|Meminjam|🤲|Can I borrow your pen?|2
+forget|Lupa|🤔|Do not forget your keys.|2
+travel|Bepergian|🧳|I love to travel.|2
+hotel|Hotel|🏨|We stay at a hotel.|2
+ticket|Tiket|🎫|I need a ticket.|2
+bag|Tas|🎒|My bag is heavy.|2
+money|Uang|💵|I save my money.|2
+umbrella|Payung|☂️|Take an umbrella.|2
+window|Jendela|🪟|Close the window.|2
+shoes|Sepatu|👟|I wear black shoes.|2
+shirt|Kemeja|👕|He wears a white shirt.|2
+doctor|Dokter|🧑‍⚕️|The doctor is kind.|2
+music|Musik|🎵|I listen to music.|2
+comfortable|Nyaman|🛏️|This chair is comfortable.|3
+delicious|Enak|😋|The soup is delicious.|3
+improve|Meningkatkan|📈|I want to improve my English.|3
+journey|Perjalanan|🛤️|It was a long journey.|3
+knowledge|Pengetahuan|🧠|Knowledge is power.|3
+neighbor|Tetangga|🏘️|My neighbor is very kind.|3
+receive|Menerima|📩|I received your message.|3
+schedule|Jadwal|🗓️|What is your schedule today?|3
+appointment|Janji temu|📅|I have an appointment at ten.|3
+experience|Pengalaman|🎓|She has a lot of experience.|3
+environment|Lingkungan|🌍|We must protect the environment.|3
+opportunity|Kesempatan|🚪|This is a great opportunity.|3
+available|Tersedia|✅|Is this room available?|3
+necessary|Perlu|❗|It is necessary to practice.|3
+recommend|Merekomendasikan|👍|I recommend this book.|3
+suggest|Menyarankan|💬|I suggest we start now.|3
+decision|Keputusan|⚖️|It was a hard decision.|3
+difficult|Sulit|🧗|The test was difficult.|3
+achieve|Mencapai|🏆|You can achieve your goal.|3
+responsible|Bertanggung jawab|🤲|He is responsible for the team.|3`.split("\n").map(l=>{const a=l.split("|");return{en:a[0],id:a[1],e:a[2],ex:a[3],l:+a[4]}});
+const G=`She ___ to school every day.|go,goes,going|1|She adalah orang ketiga tunggal, jadi kata kerja diberi -s.
+I ___ a student.|am,is,are|0|I selalu berpasangan dengan am.
+They ___ playing football now.|is,am,are|2|They memakai are.
+He ___ not like coffee.|do,does,is|1|He memakai does untuk bentuk negatif.
+We ___ to the market yesterday.|go,went,gone|1|Yesterday berarti lampau, jadi pakai went.
+There ___ two books on the table.|is,are,am|1|Two books itu jamak, jadi are.
+I have ___ apple.|a,an,the|1|Apple diawali huruf vokal, jadi pakai an.
+This is ___ book.|my,me,I|0|Sebelum kata benda pakai my.
+She is ___ than her sister.|tall,taller,tallest|1|Membandingkan dua orang memakai -er.
+I ___ my homework last night.|do,did,done|1|Last night berarti lampau: did.
+___ you like tea?|Do,Does,Is|0|You memakai do.
+He is ___ the room.|in,on,at|0|Di dalam ruangan pakai in.
+The meeting is ___ Monday.|in,on,at|1|Nama hari memakai on.
+I will ___ you tomorrow.|call,called,calling|0|Setelah will pakai kata kerja dasar.
+She has ___ her keys.|lose,lost,losing|1|Present perfect memakai bentuk ketiga: lost.
+How ___ water do you drink?|many,much,few|1|Water tidak bisa dihitung, jadi much.
+I am interested ___ music.|in,on,of|0|Ungkapannya interested in.
+If it rains, I ___ stay at home.|will,would,did|0|Pengandaian yang nyata memakai will.
+This bag is ___.|my,mine,me|1|Mine berdiri sendiri tanpa kata benda.
+She speaks English ___.|good,well,best|1|Untuk menerangkan kata kerja pakai well.`.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a[1].split(","),c:+a[2],x:a[3]}});
+const DEF={in:false,acct:null,name:"Kawan",level:0,goal:10,rate:0.9,theme:"auto",cards:{},duels:[{f:"Cut Meutia",me:4,fr:3,d:"25 Nov"},{f:"Teuku Rizal",me:2,fr:5,d:"23 Nov"}],today:0,day:"",last:"",streak:0,pts:0,st:{qc:0,qt:0,lc:0,lt:0},code:"KATA-"+(100+Math.floor(Math.random()*900))};
+let S=JSON.parse(JSON.stringify(DEF));
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("ng2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ng2",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id),fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const FR=["Cut Meutia","Teuku Rizal","Nurul Hasanah","Dimas","Putri"];
+let tab="beranda",amode="masuk",aerr="",ks=null,kmode="belajar",qz=null,lm="pilih",ls=null,vn={},mr=null,rt=null,rsec=0,rerr="",cp="";
+const pool=()=>W.filter(w=>w.l<=S.level);
+const known=()=>W.filter(w=>S.cards[w.en]==="known").length,rev=()=>W.filter(w=>S.cards[w.en]==="review");
+function touch(){const d=new Date().toDateString();if(S.day!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d;S.day=d;S.today=0}}
+function speak(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?S.rate*.6:S.rate;speechSynthesis.speak(u)}catch(e){}}
+function theme(){const r=document.documentElement;S.theme==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.theme)}
+const NAV=[["beranda","🏠","Beranda"],["kata","🗂️","Kosakata"],["kuis","✏️","Kuis"],["listen","🎧","Listening"],["teman","👥","Teman"],["progres","📊","Progres"]];
+function go(t){if(t==="gram"){tab="kuis";startQ("grammar");return scrollTo(0,0)}tab=t;if(t==="kata"&&!ks)mkKS();if(t==="kuis"&&(!qz||qz.mode==="duel"))startQ("kuis");if(t==="listen"&&!ls)newL();render();scrollTo(0,0)}
+function render(){
+ const a=$("app");
+ if(!S.in){$("nvw").style.display="none";a.innerHTML=vAuth();return}
+ if(!S.level){$("nvw").style.display="none";a.innerHTML=vOnb();return}
+ $("nvw").style.display="";
+ $("nav").innerHTML=NAV.map(n=>`<button class="${tab===n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
+ a.innerHTML=({beranda:vHome,kata:vKata,kuis:vKuis,listen:vListen,teman:vTeman,progres:vProg,profil:vProfil})[tab]();
+}
+/* AUTH */
+function vAuth(){const d=amode==="daftar";
+ return`<div class="logo"><img src="logo.png" alt="NgeEnglish" style="width:100%;max-width:300px;height:auto;border-radius:20px"></div><h1 class="c">NgeEnglish</h1><p class="sub c">Belajar bahasa Inggris sedikit demi sedikit, tiap hari.</p>
+ <div class="card">${d?`<label for="an">Nama</label><input id="an" maxlength="20" autocomplete="name">`:""}
+ <label for="ae">Email</label><input id="ae" type="email" autocomplete="email"><label for="ap">Kata sandi</label><input id="ap" type="password" autocomplete="current-password">
+ <p class="err">${esc(aerr)}</p><button class="pri full" onclick="auth()">${d?"Daftar":"Masuk"}</button>
+ <button class="link" onclick="amode='${d?"masuk":"daftar"}';aerr='';render()">${d?"Sudah punya akun? Masuk":"Belum punya akun? Daftar"}</button></div>
+ <button class="ghost full" onclick="S.in=true;S.name='Kawan';save();render()">Lanjut sebagai tamu</button>
+ <p class="sub c small" style="margin-top:12px">Akun disimpan di perangkat ini saja.</p>`}
+function auth(){const e=$("ae").value.trim(),p=$("ap").value;
+ if(amode==="daftar"){const n=$("an").value.trim();if(!n||!e.includes("@")||p.length<4){aerr="Isi nama, email yang benar, dan kata sandi minimal 4 karakter.";return render()}
+  S.acct={e,p:btoa(p),n};S.name=n;S.in=true}
+ else{if(!S.acct||S.acct.e!==e||S.acct.p!==btoa(p)){aerr="Email atau kata sandi salah, atau akun belum dibuat di perangkat ini.";return render()}S.name=S.acct.n;S.in=true}
+ aerr="";save();render()}
+function vOnb(){return`<div class="logo"><img src="logo.png" alt="NgeEnglish" style="width:100%;max-width:300px;height:auto;border-radius:20px"></div><h1 class="c">Kemampuan Inggrismu sekarang?</h1><p class="sub c">Kami pilihkan kata yang pas untukmu.</p>
+ ${[["Pemula","Kata sehari-hari yang paling dasar"],["Dasar","Tempat, perasaan, dan kegiatan"],["Menengah","Kata yang lebih sulit"]].map((l,i)=>`<button class="opt" onclick="S.level=${i+1};save();render()"><b>${l[0]}</b><br><span class="sub" style="margin:0">${l[1]}</span></button>`).join("")}
+ <p class="sub c small">Tenang, bisa diubah lagi nanti di Pengaturan.</p>`}
+/* BERANDA */
+function vHome(){const r=rev().length;
+ return`<div class="row sp"><div><span class="sub">Halo, ${esc(S.name)}!</span><h1>Mau belajar apa hari ini?</h1></div><button class="av" onclick="go('profil')" aria-label="Profil">${esc(S.name[0].toUpperCase())}</button></div>
+ <div class="card"><span class="chip">🔥 ${S.streak} hari</span><p style="margin:8px 0 0"><b>Target hari ini</b></p><div class="bar"><i style="width:${Math.min(100,S.today/S.goal*100)}%"></i></div><p class="sub">${S.today} dari ${S.goal} kata dipelajari</p><button class="pri full" onclick="mkKS();go('kata')">Lanjut Belajar</button></div>
+ ${r?`<div class="card row sp"><div><b>📌 ${r} kata perlu diulang</b></div><button onclick="kmode='ulang';mkKS();go('kata')">Ulangi</button></div>`:""}
+ <h2>Latihan kemampuan</h2><div class="grid">
+ ${[["kata","🗂️","Kosakata","Kartu & Voice Note"],["kuis","✏️","Kuis","Uji kemampuan"],["listen","🎧","Listening","Dengar & ketik"],["gram","📘","Grammar","Lengkapi kalimat"],["teman","👥","Main Bareng","Duel dengan teman"]].map(t=>`<button class="tile" onclick="go('${t[0]}')"><span style="font-size:24px">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join("")}</div>`}
+/* KOSAKATA */
+function mkKS(){let q=pool().filter(w=>kmode==="ulang"?S.cards[w.en]==="review":S.cards[w.en]!=="known");ks={q:sh(q).slice(0,8),i:0,done:false}}
+function setK(m){kmode=m;mkKS();render()}
+function vKata(){
+ const seg=`<div class="seg"><button class="${kmode==="belajar"?"on":""}" onclick="setK('belajar')">Belajar</button><button class="${kmode==="ulang"?"on":""}" onclick="setK('ulang')">Perlu diulang (${rev().length})</button></div>`;
+ if(!ks.q.length)return`<h1>Kosakata</h1>${seg}<div class="card msg">${kmode==="ulang"?"Tidak ada kata yang perlu diulang. Mantap!":"Semua kata di levelmu sudah hafal. Hebat!"}</div>`;
+ if(ks.done){const k=ks.q.filter(w=>S.cards[w.en]==="known").length;return`<h1>Kosakata</h1>${seg}<div class="card c"><div style="font-size:40px">🎉</div><b>Sesi selesai!</b><p class="sub">${k} kata hafal, ${ks.q.length-k} kata masuk daftar perlu diulang.</p><button class="pri full" onclick="mkKS();render()">Mulai sesi baru</button></div>`}
+ const w=ks.q[ks.i],u=vn[w.en],bars=[8,16,24,12,28,18,10,22,14,26,12,20,8,16].map(h=>`<span style="height:${h}px"></span>`).join("");
+ return`<h1>Kosakata</h1><p class="sub">Kata ${ks.i+1} dari ${ks.q.length}</p><div class="bar"><i style="width:${(ks.i+1)/ks.q.length*100}%"></i></div>${seg}
+ <div class="word"><div class="e">${w.e}</div><div class="w">${esc(w.en)}</div><div class="i">${esc(w.id)}</div><p class="sub" style="margin:8px 0 0"><i>${esc(w.ex)}</i></p></div>
+ <div class="row"><button style="flex:1" onclick="speak('${w.en}')">🔊 Kata</button><button style="flex:2" onclick="speak('${w.ex}')">🔊 Dengarkan contoh</button></div>
+ <div class="vn"><b>Voice Note</b><p class="sub" style="margin:0 0 8px">Ucapkan kata ini, lalu dengarkan lagi.</p>
+ <div class="row"><button class="mic ${mr?"on":""}" onclick="toggleRec('${w.en}')" aria-label="${mr?"Berhenti":"Rekam"}">${mr?"■":"🎙️"}</button><div class="wave">${bars}</div><span id="rtm" class="sub" style="margin:0">${mr?fmt(rsec):""}</span></div>
+ ${rerr?`<p class="err">${esc(rerr)}</p>`:""}${u?`<audio controls src="${u}"></audio>`:""}</div>
+ <div class="row"><button class="ghost" style="flex:1" onclick="kNext('review')">Ulangi nanti</button><button class="pri" style="flex:2" onclick="kNext('known')">Kata Berikutnya</button></div>`}
+function kNext(v){if(mr)mr.stop();const w=ks.q[ks.i];S.cards[w.en]=v;touch();S.today++;ks.i++;if(ks.i>=ks.q.length)ks.done=true;save();render()}
+async function toggleRec(k){
+ if(mr){mr.stop();return}
+ rerr="";
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);rsec=0;
+  mr.ondataavailable=e=>ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(rt);const b=new Blob(ch,{type:mr.mimeType});vn[k]=URL.createObjectURL(b);idbPut(k,b);mr=null;render()};
+  mr.start();rt=setInterval(()=>{rsec++;const t=$("rtm");if(t)t.textContent=fmt(rsec)},1000);render()}
+ catch(e){mr=null;rerr="Mikrofon tidak bisa dipakai. Izinkan akses mikrofon di browser, lalu coba lagi.";render()}
+}
+/* KUIS + DUEL */
+function startQ(mode,f){if(mode==="grammar"){qz={mode,qs:sh(G).slice(0,8).map(g=>({g,a:null})),n:8,i:0,me:0,end:false};return render()}const n=mode==="duel"?5:8;const qs=sh(pool()).slice(0,n).map(w=>({w,o:sh([w,...sh(pool().filter(x=>x!==w)).slice(0,3)]),a:null}));qz={mode,qs,n,i:0,me:0,f:f||FR[Math.floor(Math.random()*FR.length)],end:false};render()}
+function vQ(title){const q=qz.qs[qz.i],ok=q.a!==null&&q.o[q.a]===q.w;
+ return`<h1>${title}</h1><p class="sub">Soal ${qz.i+1} dari ${qz.n} · Benar: ${qz.me}</p><div class="bar"><i style="width:${(qz.i+1)/qz.n*100}%"></i></div>
+ <div class="word"><div class="e">${q.w.e}</div><div class="w">${esc(q.w.id)}</div><div class="i">Apa bahasa Inggris dari kata ini?</div></div>
+ ${q.o.map((o,i)=>`<button class="opt ${q.a!==null?(o===q.w?"r":q.a===i?"w":""):""}" ${q.a!==null?"disabled":""} onclick="qAns(${i})">${esc(o.en)}</button>`).join("")}
+ ${q.a!==null?`<p class="fb ${ok?"ok":"no"}">${ok?`Benar! ${esc(q.w.en)} = ${esc(q.w.id)}`:`Belum tepat. Jawabannya: ${esc(q.w.en)}`}</p><button class="pri full" onclick="qNext()">${qz.i<qz.n-1?"Soal berikutnya":"Lihat hasil"}</button>`:""}`}
+function qAns(i){const q=qz.qs[qz.i];q.a=i;touch();S.today++;S.st.qt++;if(q.o[i]===q.w){qz.me++;S.pts+=10;S.st.qc++;S.cards[q.w.en]=S.cards[q.w.en]||"known"}else S.cards[q.w.en]="review";save();render()}
+function qNext(){if(qz.i<qz.n-1)qz.i++;else{qz.end=true;if(qz.mode==="duel"){qz.fr=Math.max(0,Math.min(qz.n,Math.round(qz.n*.6)+Math.floor(Math.random()*3)-1));S.duels.unshift({f:qz.f,me:qz.me,fr:qz.fr,d:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short"})});save()}}render()}
+function vKuis(){return`<div class="seg"><button class="${qz.mode==="kuis"?"on":""}" onclick="startQ('kuis')">Kosakata</button><button class="${qz.mode==="grammar"?"on":""}" onclick="startQ('grammar')">Grammar</button></div>`+(qz.mode==="grammar"?vGram():vKuis0())}
+function vGram(){if(qz.end)return`<h1>Grammar</h1><div class="card c"><div style="font-size:40px">📘</div><b>Skor kamu ${qz.me} dari ${qz.n}</b><p class="sub">Latihan lagi supaya makin lancar.</p><button class="pri full" onclick="startQ('grammar')">Main lagi</button></div>`;
+ const q=qz.qs[qz.i],g=q.g,d=q.a!==null,ok=d&&q.a===g.c;
+ return`<h1>Grammar</h1><p class="sub">Soal ${qz.i+1} dari ${qz.n} · Benar: ${qz.me}</p><div class="bar"><i style="width:${(qz.i+1)/qz.n*100}%"></i></div>
+ <div class="word"><div class="e">📘</div><div class="w" style="font-size:20px">${esc(g.q)}</div><div class="i">Pilih kata yang tepat untuk melengkapi kalimat.</div></div>
+ ${g.o.map((o,i)=>`<button class="opt ${d?(i===g.c?"r":q.a===i?"w":""):""}" ${d?"disabled":""} onclick="gAns(${i})">${esc(o)}</button>`).join("")}
+ ${d?`<p class="fb ${ok?"ok":"no"}">${ok?"Benar!":"Belum tepat."} ${esc(g.x)}</p><button class="pri full" onclick="qNext()">${qz.i<qz.n-1?"Soal berikutnya":"Lihat hasil"}</button>`:""}`}
+function gAns(i){const q=qz.qs[qz.i];q.a=i;touch();S.today++;S.st.gt=(S.st.gt||0)+1;if(i===q.g.c){qz.me++;S.pts+=10;S.st.gc=(S.st.gc||0)+1}save();render()}
+function vKuis0(){if(qz.end)return`<h1>Kuis</h1><div class="card c"><div style="font-size:40px">🏁</div><b>Skor kamu ${qz.me} dari ${qz.n}</b><p class="sub">Kata yang salah masuk ke daftar perlu diulang.</p><button class="pri full" onclick="startQ('kuis')">Main lagi</button><button class="ghost full" onclick="kmode='ulang';mkKS();go('kata')">Ulangi kata yang salah</button></div>`;return vQ("Kuis")}
+/* LISTENING */
+function newL(){const w=sh(pool())[0];ls={w,o:sh([w,...sh(pool().filter(x=>x!==w)).slice(0,3)]),a:null,res:null}}
+function setL(m){lm=m;newL();render()}
+function vListen(){const w=ls.w,seg=`<div class="seg"><button class="${lm==="pilih"?"on":""}" onclick="setL('pilih')">Pilih jawaban</button><button class="${lm==="ketik"?"on":""}" onclick="setL('ketik')">Ketik</button></div>`;
+ if(lm==="pilih"){const d=ls.a!==null,ok=d&&ls.o[ls.a]===w;
+  return`<h1>Listening</h1><p class="sub">Dengar, lalu pilih kata yang benar.</p>${seg}<div class="word"><div class="e">🎧</div><p class="sub" style="margin:0">Tekan tombol untuk mendengar kata ini</p></div>
+  <div class="row" style="margin-bottom:10px"><button class="ghost" style="flex:1" onclick="speak('${w.en}')">▶ Putar audio</button><button class="ghost" style="flex:1" onclick="speak('${w.en}',1)">🐢 Pelan</button></div>
+  ${ls.o.map((o,i)=>`<button class="opt ${d?(o===w?"r":ls.a===i?"w":""):""}" ${d?"disabled":""} onclick="lPick(${i})">${esc(o.en)}</button>`).join("")}
+  ${d?`<p class="fb ${ok?"ok":"no"}">${ok?"Benar!":"Belum tepat."} ${esc(w.en)} = ${esc(w.id)}</p><button class="pri full" onclick="newL();render()">Lanjut</button>`:""}`}
+ const r=ls.res;
+ return`<h1>Listening</h1><p class="sub">Dengar kalimat, lalu ketik yang kamu dengar.</p>${seg}<div class="card"><div class="row"><button class="ghost" style="flex:1" onclick="speak(ls.w.ex)">▶ Putar</button><button class="ghost" style="flex:1" onclick="speak(ls.w.ex,1)">🐢 Pelan</button></div>
+ <input id="ans" style="margin-top:10px" placeholder="Ketik di sini…" autocomplete="off" autocapitalize="off" ${r?"disabled":""} onkeydown="if(event.key==='Enter')lChk()">
+ ${r?`<p class="fb ${r.ok?"ok":"no"}">${r.ok?"Benar!":"Belum tepat."}</p><p class="sub">${esc(w.ex)}<br>${esc(w.id)}</p><button class="pri full" onclick="newL();render()">Lanjut</button>`:`<button class="pri full" onclick="lChk()">Periksa</button>`}</div>`}
+function lPick(i){ls.a=i;touch();S.today++;S.st.lt++;if(ls.o[i]===ls.w){S.st.lc++;S.pts+=10}else S.cards[ls.w.en]="review";save();render()}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+function lChk(){const ok=norm($("ans").value)===norm(ls.w.ex);touch();S.today++;S.st.lt++;if(ok){S.st.lc++;S.pts+=10}else S.cards[ls.w.en]="review";ls.res={ok};save();render()}
+/* TEMAN */
+function vTeman(){
+ if(qz&&qz.mode==="duel"&&!qz.end)return vQ("Duel vs "+esc(qz.f));
+ const b=[...[["Cut Meutia",120],["Teuku Rizal",90],["Nurul Hasanah",60]].map(a=>({n:a[0],p:a[1]})),{n:S.name+" (kamu)",p:S.pts}].sort((a,b)=>b.p-a.p);
+ const w=S.duels.filter(d=>d.me>d.fr).length;
+ return`<h1>Main bareng teman!</h1><p class="sub">Bagikan kode ini ke temanmu, lalu adu skor kosakata.</p>
+ ${qz&&qz.mode==="duel"&&qz.end?`<div class="card"><b>Duel selesai!</b><p style="margin:4px 0 0">Kamu ${qz.me} : ${qz.fr} ${esc(qz.f)}. ${qz.me>qz.fr?"Kamu menang!":qz.me<qz.fr?"Kali ini kalah, coba lagi.":"Seri."}</p></div>`:""}
+ <div class="code">${S.code}</div><button class="full" onclick="try{navigator.clipboard.writeText(S.code);cp='Kode disalin.'}catch(e){cp='Salin kode secara manual.'}render()">Salin kode</button><p class="sub c small">${cp}</p>
+ <button class="pri full" onclick="cp='';startQ('duel')">Mulai duel dari kuis</button>
+ <h2>Papan skor teman</h2><div class="card">${b.map((x,i)=>`<div class="row sp" style="padding:4px 0"><span>${i+1}. ${esc(x.n)}</span><b>${x.p} poin</b></div>`).join("")}</div>
+ <h2>Hasil duel (${w} menang dari ${S.duels.length})</h2>
+ ${S.duels.slice(0,8).map(d=>`<div class="card row sp"><div><b>vs ${esc(d.f)}</b><br><span class="sub" style="margin:0">${esc(d.d)}</span></div><div class="row"><b>${d.me} : ${d.fr}</b><span class="badge ${d.me>d.fr?"win":d.me<d.fr?"lose":"draw"}">${d.me>d.fr?"Menang":d.me<d.fr?"Kalah":"Seri"}</span></div></div>`).join("")}
+ <p class="sub small">Lawan duel masih simulasi. Duel sungguhan antar HP butuh server.</p>`}
+/* PROGRES */
+function vProg(){const p=pool().length,k=pool().filter(w=>S.cards[w.en]==="known").length,s=S.st,r=rev(),
+ sk=[["Kosakata",Math.round(k/p*100)],["Kuis",s.qt?Math.round(s.qc/s.qt*100):0],["Grammar",s.gt?Math.round(s.gc/s.gt*100):0],["Listening",s.lt?Math.round(s.lc/s.lt*100):0]];
+ const low=sk.reduce((a,b)=>b[1]<a[1]?b:a);
+ return`<h1>Progres belajar</h1><p class="sub">Level: ${["","Pemula","Dasar","Menengah"][S.level]}</p>
+ <div class="row" style="margin-bottom:12px"><div class="stat">🔥<b>${S.streak}</b><span class="sub">hari beruntun</span></div><div class="stat">📚<b>${known()}</b><span class="sub">kata dipelajari</span></div></div>
+ <div class="card"><b>Per keterampilan</b>${sk.map(x=>`<div class="row sp" style="margin-top:8px"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="bar" style="margin:2px 0"><i style="width:${x[1]}%"></i></div>`).join("")}<p class="sub" style="margin:10px 0 0">${low[0]} masih perlu latihan. Coba 5 menit hari ini.</p></div>
+ <div class="card"><b>Perlu diulang (${r.length})</b><p class="sub" style="margin:4px 0 8px">${r.length?r.map(w=>w.e+" "+esc(w.en)).join(", "):"Belum ada. Kata yang salah atau kamu tandai akan muncul di sini."}</p>${r.length?`<button class="pri full" onclick="kmode='ulang';mkKS();go('kata')">Ulangi sekarang</button>`:""}</div>`}
+/* PROFIL */
+function vProfil(){const w=S.duels.filter(d=>d.me>d.fr).length;
+ const sel=(id,opts,cur,fn)=>`<select id="${id}" onchange="${fn}">${opts.map(o=>`<option value="${o[0]}" ${String(cur)===String(o[0])?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+ return`<div class="row"><button class="ghost" onclick="go('beranda')" aria-label="Kembali">←</button><h1 style="margin:0">Profil & pengaturan</h1></div>
+ <div class="card row" style="margin-top:12px"><div class="av" style="width:64px;height:64px;font-size:28px;display:grid;place-items:center;border-radius:50%">${esc(S.name[0].toUpperCase())}</div><div style="flex:1"><label for="nm" style="margin:0">Nama</label><input id="nm" value="${esc(S.name)}" maxlength="20" onchange="S.name=this.value.trim()||'Kawan';save();render()"><span class="sub small">${S.acct&&S.in&&S.acct.n===S.name?esc(S.acct.e):"Akun tamu"}</span></div></div>
+ <div class="row"><div class="stat"><b>${known()}</b><span class="sub">Kata hafal</span></div><div class="stat"><b>${w}</b><span class="sub">Duel menang</span></div><div class="stat"><b>${S.pts}</b><span class="sub">Poin</span></div></div>
+ <h2>Pengaturan</h2><div class="card">
+ <label for="lv">Level</label>${sel("lv",[[1,"Pemula"],[2,"Dasar"],[3,"Menengah"]],S.level,"S.level=+this.value;ks=null;ls=null;save()")}
+ <label for="gl">Target kata per hari</label>${sel("gl",[[5,5],[10,10],[20,20],[30,30]],S.goal,"S.goal=+this.value;save()")}
+ <label for="rt2">Kecepatan suara</label>${sel("rt2",[[.7,"Lambat"],[.9,"Normal"],[1.1,"Cepat"]],S.rate,"S.rate=+this.value;save()")}
+ <label for="th">Tampilan</label>${sel("th",[["auto","Ikuti perangkat"],["light","Terang"],["dark","Gelap"]],S.theme,"S.theme=this.value;theme();save()")}
+ <button class="full" onclick="S.in=false;tab='beranda';save();render()">Keluar</button>
+ <button class="bad full" onclick="if(confirm('Hapus semua progres?')){S.cards={};S.duels=[];S.pts=0;S.today=0;S.streak=0;S.st={qc:0,qt:0,lc:0,lt:0};ks=null;save();render()}">Reset progres</button></div>`}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("ng",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>res(r.result);r.onerror=()=>rej()})}
+async function idbPut(k,b){try{const d=await idb();d.transaction("v","readwrite").objectStore("v").put(b,k)}catch(e){}}
+async function idbAll(){try{const d=await idb(),c=d.transaction("v").objectStore("v").openCursor();c.onsuccess=()=>{const x=c.result;if(x){vn[x.key]=URL.createObjectURL(x.value);x.continue()}else render()}}catch(e){}}
+theme();render();idbAll();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
