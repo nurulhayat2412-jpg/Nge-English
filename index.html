@@ -171,7 +171,7 @@ let tab="beranda",amode="masuk",aerr="",ks=null,kmode="belajar",qz=null,lm="pili
 const pool=()=>W.filter(w=>w.l<=S.level);
 const known=()=>W.filter(w=>S.cards[w.en]==="known").length,rev=()=>W.filter(w=>S.cards[w.en]==="review");
 function touch(){const d=new Date().toDateString();if(S.day!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d;S.day=d;S.today=0}}
-function speak(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?S.rate*.6:S.rate;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,slow){const rate=slow?S.rate*.6:S.rate;try{if(window.AndroidTTS){AndroidTTS.speak(t,rate);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u)}catch(e){console.log(e)}}
 function theme(){const r=document.documentElement;S.theme==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.theme)}
 const NAV=[["beranda","🏠","Beranda"],["kata","🗂️","Kosakata"],["kuis","✏️","Kuis"],["listen","🎧","Listening"],["teman","👥","Teman"],["progres","📊","Progres"]];
 function go(t){if(t==="gram"){tab="kuis";startQ("grammar");return scrollTo(0,0)}tab=t;if(t==="kata"&&!ks)mkKS();if(t==="kuis"&&(!qz||qz.mode==="duel"))startQ("kuis");if(t==="listen"&&!ls)newL();render();scrollTo(0,0)}
